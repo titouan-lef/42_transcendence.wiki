@@ -130,6 +130,50 @@ To cancel a rebase (cancel at the last `--continue`)
 git rebase --abort
 ```
 
+# Cherry Pick
+This is used to apply the changes introduced by some existing commits on another branch.
+Handling a cherry pick is a bit similar to a [rebase](#rebase).
+1. Switch to `the branch you want to get the commits from`
+```bash
+git switch <origin_branch>
+```
+2. Update the local branch
+```bash
+git pull
+```
+3. Switch to `the branch you want to apply the commits to`
+```bash
+git switch <your_branch>
+```
+4. Select the commits you want to apply
+You can rather select manual the row of commits, for example for the 4th to 2nd commit from the top:
+```bash
+git cherry-pick <origin_branch>~4 <origin_branch>~2
+```
+Or select only the last commit:
+```bash
+git cherry-pick <origin_branch>
+```
+Or select all the commits of this branch:
+```bash
+git cherry-pick ..<origin_branch>
+```
+5. Fix conflicts
+
+6. Add modifications
+ ```bash
+git status
+git add <files>
+``` 
+7. Pass to the next commit
+```bash
+git cherry-pick --continue
+```
+8. Push modification
+```bash
+git push
+```
+
 # Helper
 Change the message of the last commit
 ```bash
