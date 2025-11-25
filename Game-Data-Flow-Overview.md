@@ -1,5 +1,19 @@
+
 This describes how data travels through the game loop, from the start of a match to its conclusion.
 Communication is done through messages, each tagged with a status field from the Status enum in the file `data_transfert.ts`.
+```
+enum Status {
+	START,			// game begins
+	STOP,			// game finished
+	TIMING,			// countdowns
+	RENDER,			// deltaT -> slow motions
+	GOAL,			// score
+	OPTIONS,		// precise game options
+	POSITIONS,		// positions of ball and players
+	OBJECT,			// tornados / meteors / thunders
+	EVENT			// particules launcher
+}
+```
 
 ## 1. Game Initialization
 
