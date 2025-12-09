@@ -150,6 +150,10 @@ You can rather select manual the row of commits, for example for the 4th to 2nd 
 ```bash
 git cherry-pick <origin_branch>~4 <origin_branch>~2
 ```
+Or select the range of commits:
+```bash
+git cherry-pick <first_commit>..<last_commit>
+```
 Or select only the last commit:
 ```bash
 git cherry-pick <origin_branch>
