@@ -1,4 +1,47 @@
-# Log
+## Git Rules
+### Start contributing
+- Define the rule of branch conflicts :
+```bash
+git config pull.rebase true
+```
+
+- Initialize graphical log :
+```bash
+git config --global alias.adog "log --all --decorate --oneline --graph"
+```
+
+### Commit Rules
+- Merge/rebase on the `main` branch as soon as a feature is done.
+- Merge/rebase on `main` must be made during certain time slots. Avoid doing so before lunch break or the end of the day and when no one is present. Above all, do not do so on Friday evenings or weekends.
+- Always let mates know before merging/rebasing on `main` (to avoid multiple merges/rebases at the same time).
+- Follow the commit format :
+```bash
+git commit -m '<KEY_WORD>(<feature>): <title>' [-m '<description>']
+```
+
+- Commit must relate to one thing. If two `KEY_WORD` are possible, maybe you should do two commits.
+
+Type | KEY_WORD | Explain
+--- | --- | ---
+Base | `ADD`<br>`REMOVE` | Add new feature.<br>Remove useless feature.
+Update | `UPDATE`<br>`REFACTO`<br>`PERF`<br> | Update an existing feature.<br>Completely change/reorganize an existing feature or the project architecture.<br>Update an existing feature to increase performance whitout change code logic.
+Fix | `FIX`<br>`STYLE` | Fix a mistake.<br>Fix the formatting of the code whitout change code logic (norm).
+Other | `WIP`<br>`DOCS`<br>`TEST` | Work In Progress.<br>Add or update documentation, like readme or comments (code is not changed)<br>Code relate to unit test.
+
+- `feature` is the project part (broad or 	precise) relate to the commit (ex: front, back, game) :
+  - in lowercase for a feature.
+  - with the element's name for specific element like class or file.
+  - `*` to refer to the entire project.
+- `title` must be one short sentence (less than one line and ideally a half lines).
+- `description` is optional, but it is recommended to detail the title.
+
+### Branch Rules
+- A branch must be created for each feature.
+- branch is always in lowercase.
+- Assign a pull request for the base branch and create it for the specific branch.
+
+## Command helpers
+### Log
 Log
 ```bash
 git log
@@ -8,7 +51,7 @@ Graphical log
 git adog
 ```
 
-# Branch
+### Branch
 See all branches in local (and what is the current branch)
 ```bash 
 git branch
@@ -50,7 +93,7 @@ Remove local branch removed on github
 git fetch --prune
 ```
 
-# Merge
+### Merge
 1. Switch to `main`
 ```bash
 git switch main
@@ -84,7 +127,7 @@ To cancel a merge (cancel at the last `--continue`)
 git merge --abort
 ```
 
-# Rebase
+### Rebase
 1. Switch to `main`
 ```bash
 git switch main
@@ -130,7 +173,7 @@ To cancel a rebase (cancel at the last `--continue`)
 git rebase --abort
 ```
 
-# Cherry Pick
+### Cherry Pick
 This is used to apply the changes introduced by some existing commits on another branch.
 Handling a cherry pick is a bit similar to a [rebase](#rebase).
 1. Switch to `the branch you want to get the commits from`
@@ -178,7 +221,7 @@ git cherry-pick --continue
 git push
 ```
 
-# Helper
+### Helper
 Change the message of the last commit
 ```bash
 git commit --amend
